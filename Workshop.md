@@ -16,8 +16,8 @@
 - To many clicks to see the unresolvable of a package from project show page
 - Pagination for revision would be nice, there is only show all option which takes lot of time
 
-General ideas:
-- moving project files to a dedicated tab and use package show as dashboard
+### General ideas:
+- Moving project files to a dedicated tab and use package show as dashboard
 - Using user show as a dashboard 
 
 ## Ludwig
