@@ -19,3 +19,9 @@
 General ideas:
 - moving project files to a dedicated tab and use package show as dashboard
 - Using user show as a dashboard 
+
+## Ludwig
+
+## Rudi
+
+## Marcus
