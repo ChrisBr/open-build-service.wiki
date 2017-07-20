@@ -23,24 +23,23 @@ We currently use the [ruby-ldap](https://github.com/bearded/ruby-ldap) gem in Ve
 The net-ldap is way more used and better supported, maybe switch in the future.
 
 # Bugs and Problems
-- The LDAP authentication in OBS in handled in the UserLdapStrategy module
-- Main authentication functionality is in UserLdapStrategy.find_with_ldap
+- The LDAP authentication in OBS in handled in the ``UserLdapStrategy`` module
+- Main authentication functionality is in ``UserLdapStrategy.find_with_ldap``
   - Caching the result in memcache with the md5 password hash (without salt)
   - Update of the password gets not populated for 2 minutes (expiration of the cache)
 
-- In User#find_with_credentials, if LDAP mode is on the user is not found on the LDAP server, OBS looks in the local database. Needs clarification if this is expected behavior.
+- In ``User#find_with_credentials``, if LDAP mode is on the user is not found on the LDAP server, OBS looks in the local database. Needs clarification if this is expected behavior.
 - Update of User attributes is possible in the WebUI, however, gets overwritten with the next login as it does not get announced to the LDAP server
 - Update of password is not possible at all as we check with a random password in the local database (however, links are showed in WebUI)
 - Managing of Users is not implemented (delete_entry_ldap, add_entry_ldap)
 
 # Tests & Specs
 ##  New test suite (specs)
-- One test for UserLdapStrategy.find_with_ldap (mocked)
+- One test for ``UserLdapStrategy.find_with_ldap`` (mocked)
 
 ## Old test suite (tests)
-- test/unit/user_ldap_strategy_test.rb
-  - Only UserLdapStrategy.authenticate_with_local tested ("private" method and mocked)
-  - UserLdapStrategy.find_with_ldap completely untested
+- ``test/unit/user_ldap_strategy_test.rb``
+  - Only ``UserLdapStrategy.authenticate_with_local tested`` ("private" method and mocked)
+  - ``UserLdapStrategy.find_with_ldap completely`` untested
   - Groups is completely untested
-
 
